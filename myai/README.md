@@ -1,6 +1,8 @@
-# 模块化机器学习应用程序
+# 围棋AI机器学习模块
 
-这是一个模块化的机器学习应用程序，采用高内聚低耦合的设计，将不同功能拆分为独立的模块，便于维护和扩展。该应用程序支持GPU加速，具有交互式预测和模型更新功能，通过命令行参数进行预测和反馈管理。
+这是一个为围棋游戏设计的机器学习AI模块，采用高内聚低耦合的设计，将不同功能拆分为独立的模块，便于维护和扩展。该应用程序支持GPU加速，具有交互式预测和模型更新功能，通过命令行参数进行预测和反馈管理。
+
+该模块与围棋游戏无缝集成，为游戏提供智能AI决策支持。
 
 ## 项目结构
 
@@ -366,6 +368,43 @@ python feedback_and_train.py
 - numpy>=1.24.0：数值计算库
 - pandas>=2.0.0：数据处理库
 - cupy-cuda11x>=12.0.0（可选）：GPU加速计算库
+
+## 与围棋游戏集成
+
+该模块与围棋游戏通过 `external_ai_caller.py` 进行集成，为游戏提供智能AI决策支持。
+
+### 集成方式
+
+1. **通过命令行工具调用**：围棋游戏可以通过命令行调用 `predict.py` 获取AI预测
+2. **反馈机制**：游戏可以通过 `provide_feedback.py` 为AI提供反馈，帮助模型不断改进
+3. **模型更新**：定期运行 `feedback_and_train.py` 更新模型，提高AI性能
+
+### 集成示例
+
+```python
+# 围棋游戏中调用myai模块的示例
+import subprocess
+import json
+
+# 调用预测脚本获取AI落子位置
+result = subprocess.run(
+    ['python', 'myai/predict.py', '--features', '0,0,0,1,0,0,0,0,0'],
+    capture_output=True,
+    text=True
+)
+
+# 解析预测结果
+output = result.stdout.strip()
+prediction = output.split('预测结果：')[1].split('\n')[0]
+record_id = output.split('记录ID：')[1].strip()
+
+# 落子后提供反馈
+subprocess.run([
+    'python', 'myai/provide_feedback.py',
+    '--record_id', record_id,
+    '--feedback', '5'  # 5表示预测正确
+])
+```
 
 ## 许可证
 

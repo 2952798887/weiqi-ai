@@ -5,14 +5,28 @@
 ## 目录结构
 
 ```
-📁 trae/
+📁 treaweiqi/
 ├── game_config.py              # 游戏配置界面
 ├── go_game.py                  # 核心游戏逻辑
 ├── ai_player.py                # AI玩家实现
 ├── board_analyzer.py           # 棋盘分析模块
 ├── game_interface.py           # 游戏接口（阻塞版本）
 ├── game_interface_non_blocking.py  # 游戏接口（非阻塞版本）
-└── external_ai_caller.py       # 外部AI调用器
+├── external_ai_caller.py       # 外部AI调用器
+├── test_myai_integration.py    # myai模块集成测试
+└── myai/                       # 机器学习AI模块
+    ├── main.py                 # 主入口文件
+    ├── data_processing.py      # 数据处理模块
+    ├── model.py                # 模型定义模块
+    ├── training.py             # 训练模块
+    ├── evaluation.py           # 评估模块
+    ├── utils.py                # 工具函数模块
+    ├── device_utils.py         # 设备管理模块
+    ├── predict.py              # 预测脚本
+    ├── provide_feedback.py     # 反馈脚本
+    ├── feedback_and_train.py   # 反馈系统
+    ├── config.json             # 配置文件
+    └── models/                 # 模型保存目录
 ```
 
 ## 文件功能说明
