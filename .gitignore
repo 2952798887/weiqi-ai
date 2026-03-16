@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE
+.trae/
+
+# Logs
+logs/
+*.log
+
+# Model files
+models/*.pkl
+
+# History files
+prediction_history.json
+
+# Data files
+data.csv
+
+# Environment
+venv/
+env/
+
+# Windows
+Thumbs.db
+.DS_Store

@@ -1,0 +1,53 @@
+{
+  "compute": {
+    "device": "gpu",
+    "gpu_id": 0
+  },
+  "data": {
+    "raw_data_path": "data.csv",
+    "preprocessing": {
+      "target_column": "target",
+      "handle_missing": "drop",
+      "fill_value": 0,
+      "scaling": {
+        "type": "standard"
+      }
+    },
+    "split_ratio": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    }
+  },
+  "model": {
+    "type": "decision_tree_classifier",
+    "params": {
+      "max_depth": 15,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "random_state": 42,
+      "max_features": "sqrt",
+      "ccp_alpha": 0.01,
+      "min_weight_fraction_leaf": 0.01
+    },
+    "save_path": "models/decision_tree_model.pkl"
+  },
+  "training": {
+    "cv": 5,
+    "scoring": "accuracy"
+  },
+  "evaluation": {
+    "metrics": [
+      "accuracy",
+      "precision",
+      "recall",
+      "f1_score"
+    ]
+  },
+  "logging": {
+    "level": "DEBUG"
+  },
+  "prediction": {
+    "prediction_history_path": "prediction_history.json"
+  }
+}
